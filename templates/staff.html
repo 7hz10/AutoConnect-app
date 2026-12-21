@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">SERVICE CENTRE</p>
+            <h1>Good morning, {{ current_user }}.</h1>
+            <p>Manage today’s customer service activity.</p>
+        </div>
+    </section>
+    <section class="stat-grid">
+        <article>
+            <span>{{ stats.bookings }}</span>
+            <p>Total bookings</p>
+        </article>
+        <article>
+            <span>{{ stats.active }}</span>
+            <p>Active services</p>
+        </article>
+        <article>
+            <span>{{ stats.customers }}</span>
+            <p>Customers</p>
+        </article>
+    </section>
+    <section class="panel">
+        <div class="panel-title">
+            <h2>All appointments</h2>
+            <p>Update a vehicle as it moves through the service centre.</p>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date & time</th>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th>Service</th>
+                        <th>Service status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in appointments %}
+                        <tr>
+                            <td>
+                                {{ item.appointment_date }}
+                                <br>
+                                <small>{{ item.appointment_time }}</small>
+                            </td>
+                            <td>
+                                <strong>{{ item.customer }}</strong>
+                                <br>
+                                <small>{{ item.email }}</small>
+                            </td>
+                            <td>
+                                {{ item.vehicle }}
+                                <br>
+                                <small>{{ item.registration }}</small>
+                            </td>
+                            <td>{{ item.service_name }}</td>
+                            <td>
+                                <form class="status-form"
+                                      method="post"
+                                      action="{{ url_for('update_status', appointment_id=item.id) }}">
+                                    <select name="status">
+                                        {% for status in ['Booked','In service','Ready for collection','Collected','Cancelled'] %}
+                                            <option {% if item.status == status %}selected{% endif %}>
+                                                {{ status }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <button>Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5">No appointments yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

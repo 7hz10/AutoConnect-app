@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="auth">
+        <div>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Sign in to your account.</h1>
+            <p>Manage appointments and follow your vehicle’s service progress.</p>
+        </div>
+        <form method="post" class="form-card">
+            <label>
+                Email<input type="email" name="email" required>
+            </label>
+            <label>
+                Password<input type="password" name="password" required>
+            </label>
+            <button class="button">
+                Sign in <span>→</span>
+            </button>
+            <p>
+                New to AutoConnect? <a href="{{ url_for('register') }}">Create an account</a>
+            </p>
+            <small>Staff demo: staff@autoconnect.test / AutoConnect123</small>
+        </form>
+    </section>
+{% endblock %}

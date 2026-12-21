@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="form-page">
+        <div>
+            <p class="eyebrow">{{ 'RESCHEDULE APPOINTMENT' if appointment else 'BOOK A SERVICE' }}</p>
+            <h1>{{ 'Choose a new time.' if appointment else 'Your next service starts here.' }}</h1>
+            <p>Select the vehicle, service and time that works best for you.</p>
+        </div>
+        <form method="post" class="form-card booking">
+            <label>
+                Vehicle<select name="vehicle_id" required>
+                {% for vehicle in vehicles %}
+                    <option value="{{ vehicle.id }}"
+                            {% if appointment and appointment.vehicle_id == vehicle.id %}selected{% endif %}>
+                        {{ vehicle.make }} {{ vehicle.model }} · {{ vehicle.registration }}
+                    </option>
+                {% endfor %}
+                </select>
+            </label>
+            <label>
+                Service<select name="service_id" required>
+                {% for service in services %}
+                    <option value="{{ service.id }}"
+                            {% if appointment and appointment.service_id == service.id %}selected{% endif %}>
+                        {{ service.name }} · {{ service.duration }} · {{ service.price }}
+                    </option>
+                {% endfor %}
+                </select>
+            </label>
+            <div class="form-row">
+                <label>
+                    Date<input type="date"
+                               name="appointment_date"
+                               min="{{ min_date }}"
+                               value="{{ appointment.appointment_date if appointment else '' }}"
+                               required>
+                </label>
+                <label>
+                    Time<select name="appointment_time">
+                    {% for time in ['08:30','10:00','11:30','13:30','15:00','16:30'] %}
+                        <option {% if appointment and appointment.appointment_time == time %}selected{% endif %}>
+                            {{ time }}
+                        </option>
+                    {% endfor %}
+                    </select>
+                </label>
+            </div>
+            <label>
+                Notes (optional)<textarea name="notes" placeholder="Anything our service team should know?">
+{{ appointment.notes if appointment else '' }}</textarea>
+            </label>
+            <button class="button">
+                {{ 'Save changes' if appointment else 'Confirm booking' }} <span>→</span>
+            </button>
+        </form>
+    </section>
+{% endblock %}

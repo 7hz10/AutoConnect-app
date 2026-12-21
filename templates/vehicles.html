@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">MY GARAGE</p>
+            <h1>Your vehicles.</h1>
+            <p>Keep your details up to date for a smoother visit.</p>
+        </div>
+        <a class="text-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+    </section>
+    <section class="dash-grid">
+        <div class="panel panel-wide">
+            {% for vehicle in vehicles %}
+                <div class="vehicle vehicle-large">
+                    <span>◆</span>
+                    <div>
+                        <strong>{{ vehicle.make }} {{ vehicle.model }}</strong>
+                        <p>{{ vehicle.year }} · Registration {{ vehicle.registration }}</p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty">
+                    <p>Your garage is empty.</p>
+                </div>
+            {% endfor %}
+        </div>
+        <form method="post" class="form-card">
+            <h2>Add a vehicle</h2>
+            <label>
+                Make<input name="make" placeholder="e.g. Toyota" required>
+            </label>
+            <label>
+                Model<input name="model" placeholder="e.g. Corolla" required>
+            </label>
+            <label>
+                Year<input name="year" type="number" min="1990" max="2030" required>
+            </label>
+            <label>
+                Registration<input name="registration" required>
+            </label>
+            <button class="button">
+                Add vehicle <span>→</span>
+            </button>
+        </form>
+    </section>
+{% endblock %}

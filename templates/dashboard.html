@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}My dashboard | AutoConnect{% endblock %}
+{% block content %}
+    <section class="page-head">
+        <div>
+            <p class="eyebrow">MY DASHBOARD</p>
+            <h1>Hello, {{ current_user.split(" ")[0] }}.</h1>
+            <p>Here is everything happening with your vehicle.</p>
+        </div>
+        <a class="button" href="{{ url_for('appointment_new') }}">Book a service <span>→</span>
+        </a>
+    </section>
+    <section class="dash-grid">
+        <div class="panel panel-wide">
+            <div class="panel-title">
+                <h2>Your appointments</h2>
+                <a href="{{ url_for('appointment_new') }}">+ New booking</a>
+            </div>
+            {% if appointments %}
+                <div class="appointments">
+                    {% for item in appointments %}
+                        <article class="appointment">
+                            <div class="date-block">
+                                <b>
+                                {{ item.appointment_date[-2:] }}</b>
+                                <span>{{ item.appointment_date[5:7] }}</span>
+                            </div>
+                            <div>
+                                <strong>{{ item.service_name }}</strong>
+                                <p>{{ item.vehicle }} · {{ item.appointment_time }}</p>
+                            </div>
+                            <span class="pill {{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span>
+                            <div class="row-actions">
+                                {% if item.status not in ["Cancelled", "Collected"] %}
+                                    <a href="{{ url_for('appointment_edit', appointment_id=item.id) }}">Reschedule</a>
+                                    <form method="post"
+                                          action="{{ url_for('appointment_cancel', appointment_id=item.id) }}">
+                                        <button>Cancel</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">
+                    <p>No services booked yet.</p>
+                    <a class="button" href="{{ url_for('appointment_new') }}">Book your first service</a>
+                </div>
+            {% endif %}
+        </div>
+        <aside class="panel">
+            <div class="panel-title">
+                <h2>Your vehicles</h2>
+                <a href="{{ url_for('vehicles') }}">Manage</a>
+            </div>
+            {% for vehicle in vehicles %}
+                <div class="vehicle">
+                    <span>◆</span>
+                    <div>
+                        <strong>{{ vehicle.make }} {{ vehicle.model }}</strong>
+                        <p>{{ vehicle.year }} · {{ vehicle.registration }}</p>
+                    </div>
+                </div>
+            {% else %}
+                <p>Add your car to begin booking.</p>
+            {% endfor %}
+        </aside>
+    </section>
+{% endblock %}

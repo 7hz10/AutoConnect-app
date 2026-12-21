@@ -1,8 +1,0 @@
-autoconnect.db
-*.db
-__pycache__/
-*.pyc
-venv/
-.venv/
-.vscode/
-.DS_Store

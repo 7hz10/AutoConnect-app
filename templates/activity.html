@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Activity log | AutoConnect{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">SERVICE CENTRE</p>
+        <h1>Activity log</h1>
+        <p>Recent website activity, shown in Oman time.</p>
+    </div>
+    <a class="text-link" href="{{ url_for('staff_dashboard') }}">← Back to dashboard</a>
+</section>
+<section class="panel">
+    <div class="panel-title"><h2>Recent activity</h2></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Date and time (Oman)</th><th>User</th><th>Action</th><th>Details</th></tr></thead>
+        <tbody>
+        {% for entry in entries %}
+            <tr><td>{{ entry.occurred_at }}</td><td>{{ entry.actor_name }}</td><td>{{ entry.action }}</td><td>{{ entry.details }}</td></tr>
+        {% else %}
+            <tr><td colspan="4">No activity recorded yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+</section>
+{% endblock %}

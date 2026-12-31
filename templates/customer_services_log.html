@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Customer service log | AutoConnect{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">SERVICE CENTRE</p>
+        <h1>Customer service log</h1>
+        <p>Bookings and service updates, shown in Oman time.</p>
+    </div>
+    <a class="text-link" href="{{ url_for('staff_dashboard') }}">← Back to dashboard</a>
+</section>
+<section class="panel">
+    <div class="table-wrap"><table>
+        <thead><tr><th>Recorded (Oman)</th><th>Customer</th><th>Appointment</th><th>Service</th><th>Vehicle</th><th>Appointment date &amp; time</th><th>Action</th><th>Status</th><th>Next service</th></tr></thead>
+        <tbody>
+        {% for entry in entries %}
+            <tr><td>{{ entry.occurred_at }}</td><td>{{ entry.customer_name }}</td><td>#{{ entry.appointment_id }}</td><td>{{ entry.service_name }}</td><td>{{ entry.vehicle }}</td><td>{{ entry.appointment_date }} {{ entry.appointment_time }}</td><td>{{ entry.action }}</td><td>{{ entry.status }}</td><td>{{ entry.next_service_date or 'Not set' }}</td></tr>
+        {% else %}
+            <tr><td colspan="9">No service activity recorded yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+</section>
+{% endblock %}
